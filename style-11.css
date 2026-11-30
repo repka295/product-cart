@@ -1,0 +1,108 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* футер */
+.footer {
+  padding: 40px;
+  background-color: #252525;
+  color: white;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.footer-info,
+.footer-subscribe,
+.footer-navigation {
+  flex: 1;
+}
+
+.footer a {
+  color: white;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #666;
+  text-align: center;
+}
+
+/* модальное окно */
+.modal {
+  display: none;
+}
+
+.modal-showed {
+  display: block;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.modal-content {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 400px;
+  padding: 30px;
+  background-color: white;
+  border-radius: 10px;
+  z-index: 1;
+}
+.modal-content input {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 10px;
+}
+
+/* Кнопка закрытия */
+.close-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+
+  border: none;
+  background: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0 15px;
+}
+
+button {
+  cursor: pointer;
+}
+
+#register-form button,
+#subscribe-form button {
+  padding: 10px 15px;
+}
