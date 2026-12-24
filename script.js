@@ -1,3 +1,6 @@
+import { Modal } from './modal.js';
+import { Form } from './form.js';
+
 const form = document.querySelector('#subscribe-form');
 const email = document.querySelector('#user-email');
 
@@ -9,54 +12,48 @@ form.addEventListener('submit', function (event) {
     console.log({
         email: emailValue
     });
-})
+});
+
+// Создание объектов классов
+const registerModal = new Modal('register-modal');
+const registerForm = new Form('register-form');
+
+// Открытие модального окна
 const registerButton = document.querySelector('#register-button');
-const modal = document.querySelector('.modal');
-const closeButton = document.querySelector('.close-button');
 
 registerButton.addEventListener('click', function () {
-    modal.classList.add('modal-showed');
+    registerModal.open();
 });
-closeButton.addEventListener('click', function () {
-    modal.classList.remove('modal-showed');
-});
-const registerForm = document.querySelector('#register-form');
-const firstName = document.querySelector('#first-name');
-const lastName = document.querySelector('#last-name');
-const birthDate = document.querySelector('#birth-date');
-const login = document.querySelector('#login');
-const password = document.querySelector('#password');
-const repeatPassword = document.querySelector('#repeat-password');
+
+// Регистрация
 let user;
-registerForm.addEventListener('submit', function (event) {
+
+registerForm.form.addEventListener('submit', function (event) {
     event.preventDefault();
 
-    if (!registerForm.checkValidity()) {
+    if (!registerForm.isValid()) {
         alert('Регистрация отклонена');
         return;
     }
 
-    const firstNameValue = firstName.value;
-    const lastNameValue = lastName.value;
-    const birthDateValue = birthDate.value;
-    const loginValue = login.value;
-    const passwordValue = password.value;
-    const repeatPasswordValue = repeatPassword.value;
+    const formValues = registerForm.getValues();
 
+    if (formValues.password !== formValues.repeatPassword) {
+        alert('Регистрация отклонена');
+        return;
+    }
 
-  if (passwordValue !== repeatPasswordValue) {
-    alert('Регистрация отклонена');
-    return;
-}
+    user = {
+        firstName: formValues.firstName,
+        lastName: formValues.lastName,
+        birthDate: formValues.birthDate,
+        login: formValues.login,
+        password: formValues.password,
+        createdOn: new Date()
+    };
 
-user = {
-    firstName: firstNameValue,
-    lastName: lastNameValue,
-    birthDate: birthDateValue,
-    login: loginValue,
-    password: passwordValue,
-    createdOn: new Date()
-};
-console.log(user);
-modal.classList.remove('modal-showed');
+    console.log(user);
+
+    registerForm.reset();
+    registerModal.close();
 });
